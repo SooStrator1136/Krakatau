@@ -2,6 +2,7 @@
 #![allow(special_module_name)]
 
 mod ass_main;
+mod decomp_main;
 mod dis_main;
 mod file_input_util;
 mod file_output_util;
@@ -14,6 +15,8 @@ use clap::{Parser, Subcommand};
 
 use ass_main::assembler_main;
 use ass_main::AssemblerCli;
+use decomp_main::decompiler_main;
+use decomp_main::DecompilerCli;
 use dis_main::disassembler_main;
 use dis_main::DisassemblerCli;
 
@@ -28,6 +31,7 @@ struct Cli {
 enum Command {
     Asm(AssemblerCli),
     Dis(DisassemblerCli),
+    Decomp(DecompilerCli),
 }
 
 fn real_main() -> i32 {
@@ -35,6 +39,7 @@ fn real_main() -> i32 {
     let res = match cli.command {
         Command::Asm(cli) => assembler_main(cli),
         Command::Dis(cli) => disassembler_main(cli),
+        Command::Decomp(cli) => decompiler_main(cli),
     };
     if let Err(err) = res {
         println!("Error: {:?}", err);

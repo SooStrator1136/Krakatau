@@ -30,16 +30,16 @@ impl<'a> Writer<'a> {
             match s.to_ascii_lowercase().as_str() {
                 "jar" | "zip" => Self::Jar(p, zip::ZipWriter::new(f)),
                 "j" => Self::Merged(p, f),
-                "class" => Self::Single(p, f, false),
+                "class" | "java" => Self::Single(p, f, false),
                 _ => bail!(
-                    "Unsupported output extension {} for {}, expected directory, .jar, .zip, .j, or .class",
+                    "Unsupported output extension {} for {}, expected directory, .jar, .zip, .j, .java, or .class",
                     s,
                     p.display()
                 ),
             }
         } else {
             bail!(
-                "Unsupported output extension None for {}, expected directory, .jar, .zip, .j, or .class",
+                "Unsupported output extension None for {}, expected directory, .jar, .zip, .j, .java, or .class",
                 p.display()
             )
         })

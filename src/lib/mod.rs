@@ -1,5 +1,6 @@
 mod assemble;
 mod classfile;
+mod decompile;
 mod disassemble;
 mod mhtags;
 mod util;
@@ -7,6 +8,8 @@ mod util;
 pub use assemble::assemble;
 pub use assemble::AssemblerOptions;
 pub use classfile::ParserOptions;
+pub use decompile::decompile;
+pub use decompile::DecompilerOptions;
 pub use disassemble::string::parse_utf8;
 pub use disassemble::DisassemblerOptions;
 
