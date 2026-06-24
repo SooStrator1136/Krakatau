@@ -50,7 +50,7 @@ pub fn decompiler_main(cli: DecompilerCli) -> Result<()> {
         add_throws: cli.add_throws,
         java_version: cli.java_version,
         dump_ssa: cli.dump_ssa,
-        only_method: cli.only_method
+        only_method: cli.only_method,
     };
     let parse_opts = ParserOptions {
         no_short_code_attr: cli.no_short_code_attr,

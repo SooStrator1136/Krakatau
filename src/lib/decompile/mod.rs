@@ -1,3 +1,5 @@
+mod descriptor;
+
 use anyhow::anyhow;
 use anyhow::Result;
 
@@ -16,11 +18,7 @@ pub struct DecompilerOptions {
     pub only_method: Option<String>,
 }
 
-pub fn decompile(
-    data: &[u8],
-    parse_opts: ParserOptions,
-    _opts: &DecompilerOptions,
-) -> Result<(Option<String>, Vec<u8>)> {
+pub fn decompile(data: &[u8], parse_opts: ParserOptions, _opts: &DecompilerOptions) -> Result<(Option<String>, Vec<u8>)> {
     let parsed = classfile::parse(data, parse_opts).map_err(|e| anyhow!("{}", e.0))?;
     let name = parsed.cp.clsutf(parsed.this).and_then(parse_utf8);
     let out = write_stub(name.as_deref()).into_bytes();
